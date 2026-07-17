@@ -6,23 +6,21 @@ use Illuminate\Http\Request;
 
 class NameController extends Controller
 {
+    // 1. Show the welcome page with all names
     public function index()
     {
-        $names = Name::all();
-        return view('welcome', compact('names'));
+        $allNames = Name::all();
+
+        return view('welcome', ['names' => $allNames]);
     }
 
     public function store(Request $request)
     {
-        $request->validate([
-            'name' => 'required|string|max:255',
-        ]);
-
-        // Create a new record
         Name::create([
-            'name' => $request->name,
+            'name' => $request->input('name'),
         ]);
 
-        return redirect()->route('welcome')->with('success', 'Name saved successfully!');
+        
+        return redirect('/')->with('success', 'Name saved!');
     }
 }
