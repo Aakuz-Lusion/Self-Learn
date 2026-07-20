@@ -34,7 +34,17 @@
         @if($names->count() > 0)
             <ul class="list-group">
                 @foreach($names as $name)
-                    <li class="list-group-item">{{ $name->name }}</li>
+                <form action="{{ route('delete', $name->id) }}" method="POST" class="d-inline">
+                    @csrf
+                    @method('DELETE')
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        {{ $name->name }}
+                        <div>
+                            <a href="{{ route('edit', $name->id) }}" class="btn btn-sm btn-warning me-2">Edit</a>
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </div>
+                    </li>
+                </form>
                 @endforeach
             </ul>
         @else
