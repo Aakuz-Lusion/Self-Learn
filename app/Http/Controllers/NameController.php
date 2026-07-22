@@ -11,7 +11,7 @@ class NameController extends Controller
         $allNames = Name::all();
 
         return view('welcome', ['names' => $allNames]);
-    } 
+    }
 
     public function store(Request $request)
     {
@@ -19,7 +19,6 @@ class NameController extends Controller
             'name' => $request->input('name'),
         ]);
 
-        
         return redirect('/')->with('success', 'Name saved!');
     }
 
